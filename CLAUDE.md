@@ -18,10 +18,6 @@ A new data source must also be added to `connect-src` in the same policy.
 
 - Bump `CACHE` in `sw.js` (e.g. v44 → v45) and set `BUILD` in `index.html` to the same number; new app files also go in `FILES` in `sw.js`.
   `BUILD` is not shown; the app offers an update when `sw.js` has a higher number than the page it is running.
-- The footer shows the short commit code of the published build. GitHub Pages runs Jekyll only to fill in `version.txt`
-  (`{{ site.github.build_revision }}`); `_config.yml` keeps `CLAUDE.md` and `README.md` out of the site.
-  All other files have no front matter, so Jekyll copies them unchanged. Don't add front matter to them and don't restore `.nojekyll`.
-  When served locally, `version.txt` is not filled in, so the build line stays hidden.
 - Test at phone widths (375/390/430) before committing.
 
 ## Git and GitHub

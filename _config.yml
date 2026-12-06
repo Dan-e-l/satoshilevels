@@ -1,3 +1,0 @@
-# GitHub Pages runs Jekyll only so that version.txt gets the commit code of the published build.
-# Every other file has no front matter and is copied unchanged.
-exclude: [CLAUDE.md, README.md]
