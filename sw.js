@@ -1,7 +1,7 @@
 // Keeps the app's own files on the phone so it opens offline.
 // The page is always fetched fresh when online (so updates arrive at once); the saved copy is used only without a connection.
 // Price and data requests go to other sites and are not touched here; the page keeps its own saved copy of those.
-const CACHE = "satoshi-levels-v45";
+const CACHE = "satoshi-levels-v46";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   "fonts/sora-latin-500-normal.woff2", "fonts/sora-latin-600-normal.woff2", "fonts/sora-latin-700-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2",
   "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-mono-latin-400-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"];
