@@ -16,7 +16,8 @@ A new data source must also be added to `connect-src` in the same policy.
 
 ## Every change
 
-- Bump `CACHE` in `sw.js` (e.g. v44 → v45); new app files also go in its `FILES` list.
+- Bump `CACHE` in `sw.js` (e.g. v44 → v45) and set `BUILD` in `index.html` to the same number; new app files also go in `FILES` in `sw.js`.
+  The footer shows `BUILD`, and the app offers an update when `sw.js` has a higher number than the page it is running.
 - Test at phone widths (375/390/430) before committing.
 
 ## Git and GitHub

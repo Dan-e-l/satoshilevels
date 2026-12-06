@@ -17,7 +17,7 @@
      change to the app's script, update the sha256 value (command: python3 -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();
      print(base64.b64encode(hashlib.sha256(re.search(r'^<script>(.*?)</script>',s,re.S|re.M).group(1).encode()).digest()).decode())"),
      or the app stays blank. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-3q3OZJ+MbkuzXSJ73uPri2wCDC2/zlB8mgA3ljl+4so='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://bitcoin-data.com https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6GqrGgAmgiJ42CfbXqw8pvcFTEsj3fNhKwoFgJ/t0/Y='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://bitcoin-data.com https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 /* Fonts are served from this site (fonts/, SIL Open Font License), so no font service sees who opens the app. Latin letters only. */
 @font-face { font-family: "Sora"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/sora-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
@@ -97,6 +97,8 @@ button:disabled { opacity: .7; cursor: progress }
 #etfFlag { display: flex; align-items: flex-start; gap: 10px; padding-right: 6px } #etfFlag[hidden] { display: none }
 #etfFlag span { flex: 1 } #etfFlag button { flex: none; width: 36px; min-height: 36px; margin: -8px 0 -8px; padding: 0; background: none; border: 0; color: var(--muted); font-size: 16px }
 .banner.warn { border-color: var(--z1); background: color-mix(in srgb, var(--z1) 12%, transparent) }
+#upd { display: flex; align-items: center; gap: 10px; padding-right: 6px; border-color: var(--accent); background: var(--accent-soft) } #upd[hidden] { display: none } #upd span { flex: 1 }
+#updBtn { flex: none; padding: 6px 14px; min-height: 36px; font-size: 13px } #updX { flex: none; width: 36px; min-height: 36px; margin: -8px 0; padding: 0; background: none; border: 0; color: var(--muted); font-size: 16px }
 
 /* Verdict */
 .verdict { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
@@ -430,6 +432,7 @@ a.coin:hover { border-color: var(--accent) }
   </header>
 
   <div id="err" class="banner" hidden></div>
+  <div id="upd" class="banner" hidden role="status"><span id="updTxt"></span><button type="button" id="updBtn">Update</button><button type="button" id="updX" aria-label="Dismiss">✕</button></div>
   <div id="news" class="banner news" hidden></div>
   <div id="piWarn" class="banner warn" hidden></div>
   <div id="etfFlag" class="banner hint" hidden><span id="etfTxt"></span><button type="button" id="etfX" aria-label="Dismiss">✕</button></div>
@@ -527,7 +530,7 @@ a.coin:hover { border-color: var(--accent) }
   <footer>
     <p><strong>Past behaviour doesn't guarantee future behaviour. This is a decision aid, not financial advice.</strong></p>
     <p><button type="button" id="shareBtn" class="share">Share the app</button> <span id="shareMsg" class="muted" aria-live="polite"></span></p>
-    <p class="copy">© 2026 <a href="https://danielhub.io" target="_blank" rel="noopener noreferrer">danielhub.io</a></p>
+    <p class="copy">© 2026 <a href="https://danielhub.io" target="_blank" rel="noopener noreferrer">danielhub.io</a> · Build <span id="build" class="num"></span></p>
   </footer>
   <dialog id="infoDlg" aria-labelledby="infoTitle">
     <div class="dlg-head"><h2 id="infoTitle"></h2></div>
@@ -1040,8 +1043,11 @@ function computeBTC(a) {
     { name: "AHR999 at 0.45", desc: "Top of the AHR999 bottom zone; every day below it since 2015 was higher a year later", px: gm200 && ahrFit && Math.sqrt(0.45 * gm200 * ahrFit), strength: 3, c: "--pl" },
     { name: "Realized price", desc: "Average cost basis of all coins; price dipped below it only at major bottoms", px: rp, strength: 3, c: "--z5" },
     { name: "ATH −60%", desc: "Bear-market territory", px: ath * .4, strength: 3, c: "--z4" },
-    { name: "200-week MA", desc: "Cycle floor, held in every bear market", px: ma200w, strength: 3, c: "--ma200w" },
-    { name: "Power-law floor", desc: `${PL_FLOOR} × power-law fair value, the corridor's historic floor`, px: plFair && plFair * PL_FLOOR, strength: 3, c: "--pl" }
+    { name: "200-week MA", desc: "Long-term cycle average; the 2015–2020 lows were at 0.9–1.0×, the 2022 low at 0.66×", px: ma200w, strength: 3, c: "--ma200w" },
+    { name: "Power-law floor", desc: `${PL_FLOOR} × power-law fair value; the 2015–2022 lows held above it, the 2026 decline went below`, px: plFair && plFair * PL_FLOOR, strength: 3, c: "--pl" },
+    { name: "0.5 × 2-year MA", desc: "Deep bear market: the 2015, 2018 and 2022 lows were at 0.41–0.56× the 2-year MA", px: ma2y && ma2y * .5, strength: 3, c: "--ma2y" },
+    { name: "0.75 × realized price", desc: "The 2018 and 2022 lows were at 0.69× and 0.75× the realized price (2015: 0.56×)", px: rp && rp * .75, strength: 3, c: "--z5" },
+    { name: "ATH −75%", desc: "The 2020 and 2022 lows were at −75% and −77%; 2015 and 2018 went to −85%", px: ath * .25, strength: 3, c: "--z4" }
   ].filter(l => l.px > 0).sort((a, b) => b.px - a.px);
   a.m = { ath, sig, score, groups, pi, etf, fx, rp, conf: rp ? p <= rp : null, k: { dd, r200w, r2y, rsiW, ratioSc: null } };
   a.levels = levels;
@@ -1179,7 +1185,11 @@ function computeAlt(sym) {
     { name: "200-week MA", desc: "Long-term average; past bear markets went below it", px: ma200w, strength: 2, c: "--ma200w" },
     { name: "Realized price", desc: "Average cost basis of all coins", px: rp, strength: 3, c: "--z5" },
     { name: "ATH −70%", desc: "Bear-market territory", px: ath * .3, strength: 3, c: "--z4" },
-    { name: "0.7 × 200-week MA", desc: "Deep value: past bear-market lows were at 0.45–0.85× the 200-week MA", px: ma200w && ma200w * .7, strength: 3, c: "--ma200w" }
+    { name: "0.7 × 200-week MA", desc: "Deep value: past bear-market lows were at 0.45–0.85× the 200-week MA", px: ma200w && ma200w * .7, strength: 3, c: "--ma200w" },
+    { name: "0.5 × 200-week MA", desc: isE ? "Ethereum's 2020 low was at 0.45× the 200-week MA" : "Too little history for a past low here; Ethereum's 2020 low was at 0.45×", px: ma200w && ma200w * .5, strength: 3, c: "--ma200w" },
+    { name: "0.6 × realized price", desc: "Ethereum's 2022 low was at 0.60× the realized price, 2020 at 0.51×, 2018 at 0.30×", px: rp && rp * .6, strength: 3, c: "--z5" },
+    isE ? { name: "ATH −80%", desc: "The 2022 low was at −79%; 2018 and 2020 went to −92 to −94%", px: ath * .2, strength: 3, c: "--z4" }
+        : { name: "ATH −85%", desc: "The 2022 low was at −96%", px: ath * .15, strength: 3, c: "--z4" }
   ].filter(l => l.px > 0).sort((x, y) => y.px - x.px);
   a.m = { ath, sig, score, groups, pi: null, fx, k: { dd, r200w, r2y, rsiW, ratioSc } };
 }
@@ -1731,6 +1741,24 @@ window.cryptoBuyLevels = { A, G, info, news: n => { store.set("news", n); render
 renderNews();
 // Installed-app support: keep the page itself on the phone so it opens without a connection (only over https or localhost).
 if ("serviceWorker" in navigator && /^(https:|http:\/\/localhost|http:\/\/127\.)/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Build number (keep equal to CACHE in sw.js). A new build is noticed by reading sw.js's number on start and whenever the app comes back to the front.
+const BUILD = 46;
+$("build").textContent = BUILD;
+if (/[?&]u=\d+/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);   // drop the marker the Update button adds
+{ let lastChk = 0, newer = 0, closed = false;
+  const check = async () => {
+    if (document.hidden || Date.now() - lastChk < 5 * MIN) return; lastChk = Date.now();
+    try { const t = await (await fetch("sw.js", { cache: "no-store" })).text(), n = +((t.match(/satoshi-levels-v(\d+)/) || [])[1] || 0);
+      let tried = null; try { tried = sessionStorage.getItem("updTried"); } catch { }
+      if (n > BUILD && String(n) !== tried && !closed) { newer = n; $("updTxt").textContent = `A new version of the app is ready (build ${n}).`; $("upd").hidden = false; }
+    } catch { /* offline: try again later */ } };
+  $("updBtn").addEventListener("click", async () => {
+    try { sessionStorage.setItem("updTried", String(newer)); } catch { }
+    try { const r = await navigator.serviceWorker?.getRegistration(); if (r) await r.update(); } catch { }
+    location.replace(location.pathname + "?u=" + newer + location.hash);   // a new address, so no cache can hand back the old page
+  });
+  $("updX").addEventListener("click", () => { closed = true; $("upd").hidden = true; });
+  setTimeout(check, 4000); document.addEventListener("visibilitychange", check); }
 // Open on the page in the address; with none (the installed app), on the page you were on last.
 { const h = location.hash.replace("#", "").toUpperCase(), lastView = store.get("view", "overview"); G.view = COINS[h] ? h : !h && COINS[lastView] ? lastView : "overview"; }
 startView();
