@@ -17,7 +17,7 @@
      change to the app's script, update the sha256 value (command: python3 -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();
      print(base64.b64encode(hashlib.sha256(re.search(r'^<script>(.*?)</script>',s,re.S|re.M).group(1).encode()).digest()).decode())"),
      or the app stays blank. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YJovov3jKz7Ro7Y+IqBAnTVTCCjC7ef6aWc51iuEdhc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://bitcoin-data.com https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1BdUVIXwX0VEA1O+QI70F0XK4zl4Oseb+yzABHzyYA0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://bitcoin-data.com https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 /* Fonts are served from this site (fonts/, SIL Open Font License), so no font service sees who opens the app. Latin letters only. */
 @font-face { font-family: "Sora"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/sora-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
@@ -165,7 +165,7 @@ canvas { width: 100%; height: 100%; display: block }
 
 footer { font-size: .8rem; color: var(--accent); display: grid; gap: 8px }
 footer p { margin: 0; max-width: 90ch }
-footer .copy { color: var(--muted) } footer .copy a { color: inherit; text-underline-offset: 2px } footer .build { margin-top: -6px; font-style: italic }
+footer .copy { color: var(--muted) } footer .copy a { color: inherit; text-underline-offset: 2px }
 footer .share { min-height: 44px; padding: 8px 16px; border-radius: 10px; font-weight: 600 }
 .src-list { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 0 }
 .src-list .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--muted) }
@@ -531,7 +531,6 @@ a.coin:hover { border-color: var(--accent) }
     <p><strong>Past behaviour doesn't guarantee future behaviour. This is a decision aid, not financial advice.</strong></p>
     <p><button type="button" id="shareBtn" class="share">Share the app</button> <span id="shareMsg" class="muted" aria-live="polite"></span></p>
     <p class="copy">© 2026 <a href="https://danielhub.io" target="_blank" rel="noopener noreferrer">danielhub.io</a></p>
-    <p class="copy build" id="buildLine" hidden>Build <span id="build"></span></p>
   </footer>
   <dialog id="infoDlg" aria-labelledby="infoTitle">
     <div class="dlg-head"><h2 id="infoTitle"></h2></div>
@@ -1743,9 +1742,7 @@ renderNews();
 // Installed-app support: keep the page itself on the phone so it opens without a connection (only over https or localhost).
 if ("serviceWorker" in navigator && /^(https:|http:\/\/localhost|http:\/\/127\.)/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(() => {});
 // Build number (keep equal to CACHE in sw.js). A new build is noticed by reading sw.js's number on start and whenever the app comes back to the front.
-const BUILD = 48;
-fetch("version.txt").then(r => r.ok ? r.text() : "").then(t => { const sha = (t.match(/\b[0-9a-f]{40}\b/) || [])[0]; if (!sha) return;
-  $("build").textContent = sha.slice(0, 7); $("buildLine").hidden = false; }).catch(() => { });
+const BUILD = 49;
 if (/[?&]u=\d+/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);   // drop the marker the Update button adds
 { let lastChk = 0, newer = 0, closed = false;
   const check = async () => {
