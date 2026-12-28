@@ -17,7 +17,7 @@
      change to the app's script, update the sha256 value (command: python3 -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();
      print(base64.b64encode(hashlib.sha256(re.search(r'^<script>(.*?)</script>',s,re.S|re.M).group(1).encode()).digest()).decode())"),
      or the app stays blank. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-KiG5V2ZO8RWj3t4nkdTRMT0hXfPhmdCFTdIP/tEEcRI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://www.tftc.io https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dKRV3Ls4Hanvtj8Q1DUdF9hkoRjdhE+imy3qeVA233o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.kraken.com https://api.binance.com https://fapi.binance.com https://www.bitstamp.net https://www.okx.com https://api.bybit.com https://api.coingecko.com https://api.llama.fi https://community-api.coinmetrics.io https://www.tftc.io https://api.blockchain.info https://mempool.space https://api.alternative.me https://api.db.nomics.world https://api.frankfurter.dev https://open.er-api.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <style>
 /* Fonts are served from this site (fonts/, SIL Open Font License), so no font service sees who opens the app. Latin letters only. */
 @font-face { font-family: "Sora"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/sora-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
@@ -543,11 +543,15 @@ a.coin:hover { border-color: var(--accent) }
     <p id="status" class="status"><span class="dot"></span>Loading market data…</p>
     <p id="srcSum"></p>
     <ul class="src-list" id="sources"></ul>
-    <p class="dlg-note">Fetched directly by your browser, so these services see your IP address (<a href="https://danielhub.io/en/privacy/" target="_blank" rel="noopener noreferrer">privacy</a>). Prices: Kraken, with Binance and then Bitstamp as fallbacks, and USD prices converted at the frankfurter.dev rate when needed (fallback: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>). Bitcoin on-chain: mempool.space, blockchain.com. Bitcoin ETF flows: <a href="https://www.tftc.io/bitcoin-etf-flows" target="_blank" rel="noopener noreferrer">The Commoner Bitcoin ETF Tracker by TFTC</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, converted to BTC and added up here), data provided by SoSoValue. Bitcoin and Ethereum MVRV: <a href="https://coinmetrics.io" target="_blank" rel="noopener noreferrer">Coin Metrics</a> community data (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>). Ethereum fee income and value locked: DefiLlama. Bitcoin dominance: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Powered by CoinGecko API</a>. Fear &amp; Greed: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me</a>. US M2 money supply: Federal Reserve data via DBnomics. Funding: Binance futures, with Bybit and then OKX as fallbacks.</p>
+    <p class="dlg-note">Fetched directly by your browser, so these services see your IP address (<a href="https://danielhub.io/en/privacy/" target="_blank" rel="noopener noreferrer">privacy</a>). Prices: Kraken, with Binance and then Bitstamp as fallbacks, and USD prices converted at the frankfurter.dev rate when needed (fallback: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>). Bitcoin on-chain: mempool.space, blockchain.com (fallback: Coin Metrics). Bitcoin ETF flows: <a href="https://www.tftc.io/bitcoin-etf-flows" target="_blank" rel="noopener noreferrer">The Commoner Bitcoin ETF Tracker by TFTC</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, converted to BTC and added up here), data provided by SoSoValue. Bitcoin and Ethereum MVRV: <a href="https://coinmetrics.io" target="_blank" rel="noopener noreferrer">Coin Metrics</a> community data (<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>). Ethereum fee income and value locked: DefiLlama. Bitcoin dominance: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Powered by CoinGecko API</a>. Fear &amp; Greed: <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me</a>. US M2 money supply: Federal Reserve data via DBnomics. Funding: Binance futures, with Bybit and then OKX as fallbacks.</p>
   </dialog>
 </div>
 
 <script>
+// The app moved here from dan-e-l.github.io; send visitors of the old address on (offline they keep the saved copy).
+const APP_URL = "https://satoshi.danielhub.io/";
+if (location.hostname === "dan-e-l.github.io" && navigator.onLine) location.replace(APP_URL);
+
 /* Satoshi Levels: one self-contained page, no build step.
    Sections below: config and state · fetching (prices, saved copies) · extra data sources · math helpers ·
    indicator descriptions · Bitcoin model · Ethereum/Solana model · rendering (overview, detail) · chart · lifecycle.
@@ -676,6 +680,21 @@ function hydrate() {
 }
 
 /* ---------- extra data (on-chain, sentiment, FX) ---------- */
+// Bitcoin miner revenue and market value, daily, as [{ x: Unix seconds, y: USD }], oldest first.
+// blockchain.com first; Coin Metrics when that fails or its newest value is over a week old.
+const chartBC = async (name, span) => {
+  const j = await getJSON(`https://api.blockchain.info/charts/${name}?timespan=${span}&sampled=false&format=json&cors=true`);
+  const v = (Array.isArray(j.values) ? j.values : []).map(p => ({ x: +p.x, y: +p.y })).filter(p => p.x > 0 && isFinite(p.y));
+  if (v.length < 365) throw new Error("not enough data");
+  if (Date.now() / 1000 - v[v.length - 1].x > 7 * 86400) throw new Error("data too old"); return v; };
+const minersCM = async days => {
+  const j = await getJSON(`https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=IssTotUSD,FeeTotNtv,PriceUSD,CapMrktCurUSD&frequency=1d&page_size=${days}&paging_from=end`, 45000);
+  const rows = (Array.isArray(j.data) ? j.data : []).map(r => ({ x: Date.parse(String(r.time).slice(0, 10)) / 1000, rev: +r.IssTotUSD + (+r.FeeTotNtv || 0) * +r.PriceUSD, cap: +r.CapMrktCurUSD }))
+    .filter(r => r.x > 0 && r.rev > 0 && r.cap > 0).sort((a, b) => a.x - b.x);
+  if (rows.length < 365) throw new Error("not enough data");
+  if (Date.now() / 1000 - rows[rows.length - 1].x > 30 * 86400) throw new Error("data too old");
+  return { rev: rows.map(r => ({ x: r.x, y: r.rev })), cap: rows.map(r => ({ x: r.x, y: r.cap })) }; };
+
 // Each loader returns a plain value; results are cached in localStorage for `ttl`.
 const asOfTxt = x => { const d = x && typeof x === "object" && x.d; if (!d || Date.now() - Date.parse(d) < 2 * 864e5) return "";
   return ` As of ${new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}.`; };
@@ -685,14 +704,14 @@ const EXTRAS = {
     const j = await getJSON("https://mempool.space/api/v1/mining/hashrate/1y");
     const arr = (j.hashrates || []).map(h => +h.avgHashrate).filter(x => x > 0);
     if (arr.length < 90) throw new Error("not enough data"); return arr; } },
-  puell: { label: "Miner revenue (blockchain.com)", ttl: 3 * HOUR, load: async () => {
-    const j = await getJSON("https://api.blockchain.info/charts/miners-revenue?timespan=2years&format=json&cors=true");
-    const arr = (j.values || []).map(v => +v.y).filter(x => x > 0);
+  puell: { label: "Miner revenue (blockchain.com, Coin Metrics)", ttl: 3 * HOUR, load: async () => {
+    let v; try { v = await chartBC("miners-revenue", "2years"); } catch { v = (await minersCM(730)).rev; }
+    const arr = v.map(p => p.y).filter(x => x > 0);
     if (arr.length < 365) throw new Error("not enough data"); return arr; } },
-  thermo: { label: "Thermocap (blockchain.com)", ttl: 12 * HOUR, load: async () => {
-    const u = n => `https://api.blockchain.info/charts/${n}?timespan=all&sampled=false&format=json&cors=true`;
-    const [rev, cap] = await Promise.all([getJSON(u("miners-revenue")), getJSON(u("market-cap"))]);
-    const rv = (rev.values || []).filter(v => v.y >= 0), cp = (cap.values || []).filter(v => v.y > 0);
+  thermo: { label: "Thermocap (blockchain.com, Coin Metrics)", ttl: 12 * HOUR, load: async () => {
+    let rev, cap; try { [rev, cap] = await Promise.all([chartBC("miners-revenue", "all"), chartBC("market-cap", "all")]); }
+    catch { ({ rev, cap } = await minersCM(10000)); }
+    const rv = rev.filter(v => v.y >= 0), cp = cap.filter(v => v.y > 0);
     if (rv.length < 500 || cp.length < 500) throw new Error("not enough data");
     // cumulative miner revenue, integrated over time so it works for daily or thinned-out data
     const cumT = [], cumV = []; let cum = 0;
@@ -1734,7 +1753,7 @@ renderNews();
 // Installed-app support: keep the page itself on the phone so it opens without a connection (only over https or localhost).
 if ("serviceWorker" in navigator && /^(https:|http:\/\/localhost|http:\/\/127\.)/.test(location.href)) navigator.serviceWorker.register("sw.js").catch(() => {});
 // Build number (keep equal to CACHE in sw.js). A new build is noticed by reading sw.js's number on start and whenever the app comes back to the front.
-const BUILD = 53;
+const BUILD = 54;
 if (/[?&]u=\d+/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);   // drop the marker the Update button adds
 { let lastChk = 0, newer = 0, closed = false;
   const check = async () => {
@@ -1755,7 +1774,6 @@ if (/[?&]u=\d+/.test(location.search)) history.replaceState(null, "", location.p
 startView();
 fullLoad();
 // share: native share sheet where available, otherwise copy the link
-const APP_URL = "https://satoshi.danielhub.io/";
 $("shareBtn").addEventListener("click", async () => {
   const msg = $("shareMsg"); msg.textContent = "";
   const text = "Satoshi Levels\n\nIgnore the FUD, follow the data. One 0\u2013100 buy score for BTC, ETH and SOL from on-chain, valuation, momentum and sentiment signals. No account, no backend.\n\n" +
