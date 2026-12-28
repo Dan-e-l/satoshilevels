@@ -1,7 +1,7 @@
 # Satoshi Levels
 A small phone web app that shows how cheap or expensive Bitcoin, Ethereum and Solana are compared with their own history, and at which price levels they have found support before.
 
-**Open the app:** https://dan-e-l.github.io/satoshilevels/
+**Open the app:** https://satoshi.danielhub.io/
 
 ## What it shows
 
@@ -47,11 +47,13 @@ Backtest of the Bitcoin model on daily data since 2015 (funding rates left out, 
 | Expensive | 32% | 45% |
 | Overheated | 49% | 42% |
 
-Generational buy covered about 10% of days: 2015, December 2018, March 2020, mid-2022 to early 2023, and 2026. Over 4-year periods the buy sizes lowered the average cost by about a quarter compared with buying the same amount every week. Ethereum data goes back to 2018 and gives weaker but similar results.
+Generational buy covered about 10% of days: 2015, December 2018, March 2020, mid-2022 to early 2023, and 2026. Over 4-year periods the buy sizes typically lowered the average cost by about a quarter compared with buying the same amount every week. Ethereum data goes back to 2018 and gives weaker but similar results.
+
+The figures were calculated with the MVRV Z-score. Since build 53 the Bitcoin model uses the MVRV ratio instead. A recheck on data up to May 2026 moved the score by 0.4 points on average and 1.7 at most.
 
 ## Install on your phone
 
-Open https://dan-e-l.github.io/satoshilevels/ in your phone's browser and add it to the home screen. It then opens full screen like a normal app.
+Open https://satoshi.danielhub.io/ in your phone's browser and add it to the home screen. It then opens full screen like a normal app.
 
 **Android (Chrome):** tap the ⋮ menu, then **Install app** (or **Add to Home screen**).
 
@@ -61,21 +63,22 @@ The app then opens full screen from its own icon and keeps the last data availab
 
 ## How it works
 
-The app is a single HTML file with no build step, no server, no account and no API keys. Your browser fetches public market data directly from free sources and works out the score on your phone. Nothing is collected or sent anywhere; settings are stored only on your device.
+The app is a single HTML file with no build step, no server, no account and no API keys. Your browser fetches public market data directly from free sources and works out the score on your phone. The app itself collects nothing; the data services see your IP address, as with any website, and the web server keeps a short access log with shortened IP addresses ([privacy policy](https://danielhub.io/en/privacy/)). Settings are stored only on your device.
 
 ## Data sources
 
 | Source | Used for |
 | --- | --- |
 | Kraken (Binance and Bitstamp as fallbacks) | Prices and daily candles |
-| bitcoin-data.com | Bitcoin MVRV Z-score, realized price and US spot ETF flows |
-| Coin Metrics (community API) | Ethereum MVRV and realized price; fee data as a fallback |
+| [Coin Metrics](https://coinmetrics.io) community data ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)) | Bitcoin and Ethereum MVRV ratio and realized price; fallback for Bitcoin miner revenue, thermocap and Ethereum fees |
+| [The Commoner Bitcoin ETF Tracker by TFTC](https://www.tftc.io/bitcoin-etf-flows) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), converted to BTC and added up in the app; data provided by SoSoValue) | US spot Bitcoin ETF flows (info only, not in the score) |
 | blockchain.com | Bitcoin miner revenue (Puell Multiple) and thermocap |
 | mempool.space | Bitcoin hashrate |
 | DefiLlama | Ethereum fee income; value locked on Ethereum and Solana |
 | Binance, Bybit and OKX | Perpetual funding rates (the first one that answers is used) |
 | alternative.me | Fear & Greed Index |
 | CoinGecko | Bitcoin dominance |
+| DBnomics (Federal Reserve data) | US M2 money supply (info only, not in the score) |
 | Frankfurter and open.er-api.com | USD to CHF exchange rate |
 
 These are free public services, so some run a few days behind or are slow now and then. The app tries a fallback where one exists, keeps the last good reading on your device, and says on screen when a reading is not from today.
